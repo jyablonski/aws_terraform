@@ -70,6 +70,24 @@ resource "cloudflare_dns_record" "mcp" {
   proxied = false
 }
 
+resource "cloudflare_dns_record" "stats" {
+  zone_id = cloudflare_zone.jacobs_website.id
+  name    = "stats.${local.website_domain}"
+  type    = "A"
+  content = oci_core_public_ip.a1_flex.ip_address
+  ttl     = local.dashboard_dns_ttl
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "wow" {
+  zone_id = cloudflare_zone.jacobs_website.id
+  name    = "wow.${local.website_domain}"
+  type    = "A"
+  content = oci_core_public_ip.a1_flex.ip_address
+  ttl     = local.dashboard_dns_ttl
+  proxied = false
+}
+
 # Proves ownership of the domain to Google, which GCP's OAuth brand verification requires.
 # The escaped inner quotes match how Cloudflare stores TXT content; without them the
 # provider reports a diff on every plan.
